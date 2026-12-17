@@ -4,7 +4,6 @@ LOADERS is an Android app for saving video and audio from links. Paste a link, s
 
 The app is written in Kotlin with Jetpack Compose. Media extraction is done by [yt-dlp](https://github.com/yt-dlp/yt-dlp) running on a CPython interpreter bundled with the app, and muxing, merging and file inspection are done by an LGPL build of FFmpeg. There is no account, no backend and no analytics.
 
-![LOADERS home screen](docs/screenshots/screenshot_1_f442ae1b.png)
 
 ## What it does
 

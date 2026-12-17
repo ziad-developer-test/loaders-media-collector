@@ -1,0 +1,37 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio and IntelliJ
+*.iml
+.idea/
+*.hprof
+
+# Keystores and signing material. Never commit these.
+*.jks
+*.keystore
+my-upload-key.jks
+debug.keystore
+keystore.properties
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Native build output
+jniLibs/
+obj/
+*.a
+*.o
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~

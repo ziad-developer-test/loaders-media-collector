@@ -64,7 +64,7 @@ The app works on the device. Links, filenames and download history stay in the a
 
 ## Licence
 
-LOADERS is free software under the GNU General Public License, version 3. See [LICENSE](LICENSE).
+LOADERS is free software under the GNU General Public License, version 3. See [LICENSE](LICENSE). An Arabic translation is in [LICENSE-ar.md](LICENSE-ar.md), provided for understanding only: the English text is the authoritative one.
 
 Every third-party library the app uses, with its licence, version and purpose, is listed in [NOTICE.md](NOTICE.md).
 

@@ -36,16 +36,12 @@ Android 7.0 (API 24) or newer, on an `arm64-v8a` or `x86_64` device. The app nee
 
 ## Build from source
 
-The app is one of two repositories. The engine launcher lives in [ytdlp-android-kit](https://github.com/ziadyahyazakaria-ux/ytdlp-android-kit) and is consumed as a Gradle composite build, so the two checkouts sit side by side. The native binaries are built from scripts in that repository and are not committed here.
+The native pieces are built by the scripts in this repository and are not committed: the interpreter, the JavaScript runtime, FFmpeg and the yt-dlp release are all produced locally.
 
 ```bash
-git clone https://github.com/ziadyahyazakaria-ux/ytdlp-android-kit.git
-git clone <this repository> LOADERS
-cd ytdlp-android-kit
 bash scripts/build-cpython-android.sh
 bash scripts/build-quickjs-android.sh
 bash scripts/build-ffmpeg-lgpl.sh
-cd ../LOADERS
 ./gradlew :app:assembleDebug
 ```
 

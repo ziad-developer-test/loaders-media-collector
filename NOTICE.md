@@ -7,11 +7,11 @@ This file records every third-party component the app uses, the licence it is un
 Two things are worth stating up front, because they are the questions a reviewer asks first:
 
 - No GPL-3.0 component is linked into the app. The media engine runs yt-dlp as a separate process on a bundled CPython, and FFmpeg is built with `--disable-gpl --disable-nonfree`. The app is GPL-3.0 because that is the licence the author chose for it.
-- FFmpeg is statically linked, which LGPL-2.1 section 6 allows only if relinking against a modified FFmpeg stays possible. The build scripts archive the object files for exactly that, and they are in [ytdlp-android-kit/scripts](https://github.com/ziadyahyazakaria-ux/ytdlp-android-kit/tree/main/scripts). See the compliance notes at the end.
+- FFmpeg is statically linked, which LGPL-2.1 section 6 allows only if relinking against a modified FFmpeg stays possible. The build scripts archive the object files for exactly that, and they are in `scripts/` in this repository. See the compliance notes at the end.
 
 ## 1. Media engine, bundled in the APK
 
-These are the components that do the extraction, downloading, merging and inspection. They reach the APK through the ytdlp-android-kit library, which merges its `jniLibs` and assets into the app.
+These are the components that do the extraction, downloading, merging and inspection. They ship inside the APK as native libraries and assets.
 
 | Component | Version | Licence | What it is used for | Source |
 | --- | --- | --- | --- | --- |
@@ -49,7 +49,6 @@ All Apache License 2.0, from the Android Open Source Project and JetBrains, unle
 | androidx.datastore:datastore-preferences | 1.1.7 | Settings storage |
 | OkHttp | 4.10.0 | HTTP client for release checks and verified update downloads |
 | Coil (coil-compose) | 2.7.0 | Loading thumbnails and images in Compose |
-| ytdlp-android-kit (`com.example:ytdlp-launcher`) | 1.0.0 | The launcher library that starts and talks to yt-dlp, and that carries the bundled engine above. Separate repository, MIT licensed, written by the same author. |
 
 ## 3. Fonts bundled in the APK
 

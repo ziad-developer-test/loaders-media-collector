@@ -1,6 +1,6 @@
 # Building
 
-The app is two repositories. This one holds the app. The engine launcher, the interpreter, FFmpeg and the build scripts live in [ytdlp-android-kit](https://github.com/ziadyahyazakaria-ux/ytdlp-android-kit), and Gradle pulls it in as a composite build.
+One checkout. The native pieces are built by the scripts in `scripts/`, and they are not committed: the interpreter, the JavaScript runtime, FFmpeg and the yt-dlp release are all produced locally.
 
 ## What you need
 
@@ -12,39 +12,17 @@ The app is two repositories. This one holds the app. The engine launcher, the in
 
 Set `ANDROID_HOME` and `ANDROID_NDK_HOME` to your SDK and NDK paths.
 
-## Checkouts side by side
-
-```text
-workspace/
-  LOADERS/            this repository
-  ytdlp-android-kit/  the launcher library
-```
-
-```bash
-cd workspace
-git clone https://github.com/ziadyahyazakaria-ux/LOADERS.git
-git clone https://github.com/ziadyahyazakaria-ux/ytdlp-android-kit.git
-```
-
-`settings.gradle.kts` looks for the library at `../ytdlp-android-kit` by default. If you keep it somewhere else, either pass the property or set it in `gradle.properties`:
-
-```bash
-./gradlew :app:assembleDebug -PytdlpLauncherDir=/absolute/path/to/ytdlp-android-kit
-```
-
 ## Build the native pieces
 
-The binaries are not committed anywhere. The scripts download the pinned sources and write the results into the library's `launcher/src/main/jniLibs` and `launcher/src/main/assets`.
+The binaries are not committed anywhere. The scripts download the pinned sources and write the results into the module that packages them, under `jniLibs` and `assets`.
 
 ```bash
 export ANDROID_NDK_HOME="$HOME/Android/Sdk/ndk/27.0.12077973"
-cd ../ytdlp-android-kit
 
 bash scripts/build-cpython-android.sh    # CPython 3.12, OpenSSL, standard library, yt-dlp release
 bash scripts/build-quickjs-android.sh    # quickjs-ng
 bash scripts/build-ffmpeg-lgpl.sh        # LGPL FFmpeg and ffprobe, plus LAME and libopus
 
-cd ../LOADERS
 ./gradlew :app:assembleDebug
 ```
 
@@ -77,9 +55,9 @@ No keystore is in this repository, and none should ever be committed. The keysto
 
 **No sqlite3.** The CPython build leaves it out. yt-dlp only needs it for `--cookies-from-browser`, which the app does not use.
 
-**YouTube extraction.** If extraction fails with a signature or `nsig` error, the JavaScript runtime is the first thing to check. The launcher passes `--js-runtimes quickjs:<path to libqjs.so>` and `--remote-components ejs:github`, and yt-dlp fetches the challenge components from its official channel.
+**YouTube extraction.** If extraction fails with a signature or `nsig` error, the JavaScript runtime is the first thing to check. The engine is started with `--js-runtimes quickjs:<path to libqjs.so>` and `--remote-components ejs:github`, and yt-dlp fetches the challenge components from its official channel.
 
-**FFmpeg discovery.** yt-dlp looks for programs named `ffmpeg` and `ffprobe`, and Android only packages `lib*.so`. The launcher creates symlinks named `ffmpeg` and `ffprobe` in the app's files directory and passes `--ffmpeg-location`. If a merge fails with "ffmpeg not found", that is what to look at.
+**FFmpeg discovery.** yt-dlp looks for programs named `ffmpeg` and `ffprobe`, and Android only packages `lib*.so`. The app creates symlinks named `ffmpeg` and `ffprobe` in the app's files directory and passes `--ffmpeg-location`. If a merge fails with "ffmpeg not found", that is what to look at.
 
 ## Tests
 

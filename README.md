@@ -36,16 +36,11 @@ Android 7.0 (API 24) or newer, on an `arm64-v8a` or `x86_64` device. The app nee
 
 ## Build from source
 
-The native pieces are built by the scripts in this repository and are not committed: the interpreter, the JavaScript runtime, FFmpeg and the yt-dlp release are all produced locally.
-
 ```bash
-bash scripts/build-cpython-android.sh
-bash scripts/build-quickjs-android.sh
-bash scripts/build-ffmpeg-lgpl.sh
 ./gradlew :app:assembleDebug
 ```
 
-You need the Android SDK, JDK 17 or newer and NDK r26 or newer. [docs/BUILDING.md](docs/BUILDING.md) has the full steps, the release signing notes and the parts that are easy to get wrong on a fresh machine.
+The engine comes from Maven Central as an ordinary Gradle dependency, so there is nothing to build by hand before the app. You need the Android SDK with platform 36, and JDK 17 or newer. [docs/BUILDING.md](docs/BUILDING.md) covers the release signing and the two manifest and packaging settings the engine needs.
 
 ## Project layout
 

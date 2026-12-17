@@ -2,27 +2,25 @@
 
 LOADERS, copyright (C) 2026 Ziad Yahya Zakaria, is licensed under the GNU General Public License, version 3. See [LICENSE](LICENSE).
 
-This file records every third-party component the app uses, the licence it is under, the version that ships or that the build pins, and what the app uses it for. It is a factual record and a credit list. It does not add to or change any licence.
+This file records every third-party component the app uses, the licence it is under, the version that ships or that the build pins, and what the app uses it for. It is a factual record and a credit list. It does not add to or change any licence. [LIBRARIES.md](LIBRARIES.md) is the same set of libraries as a plain index, without the notices.
 
 Two things are worth stating up front, because they are the questions a reviewer asks first:
 
-- No GPL-3.0 component is linked into the app. The media engine runs yt-dlp as a separate process on a bundled CPython, and FFmpeg is built with `--disable-gpl --disable-nonfree`. The app is GPL-3.0 because that is the licence the author chose for it.
-- FFmpeg is statically linked, which LGPL-2.1 section 6 allows only if relinking against a modified FFmpeg stays possible. The build scripts archive the object files for exactly that, and they are in `scripts/` in this repository. See the compliance notes at the end.
+- The media engine is youtubedl-android, which is GPL-3.0. The app is GPL-3.0 as well, so the two agree, and the complete source of the app is published in this repository. Anyone who distributes a build of LOADERS takes on the same obligations the engine already carries.
+- FFmpeg ships as an LGPL build with its GPL components disabled, so the FFmpeg part of the app carries LGPL-2.1 obligations rather than GPL ones. Distributing a build means keeping those notices and keeping relinking against a modified FFmpeg possible. See the compliance notes at the end.
 
 ## 1. Media engine, bundled in the APK
 
-These are the components that do the extraction, downloading, merging and inspection. They ship inside the APK as native libraries and assets.
+These are the components that do the extraction, downloading, merging and inspection.
 
 | Component | Version | Licence | What it is used for | Source |
 | --- | --- | --- | --- | --- |
-| yt-dlp | Official release, bundled at build time and updatable at runtime | The Unlicense (public domain) | Extracts media information, lists the real available formats, downloads the chosen streams. Started as a child process with `--dump-single-json` and a progress stream. | https://github.com/yt-dlp/yt-dlp |
-| CPython | 3.12.8 | PSF License Agreement 2.0 | The interpreter that runs the yt-dlp script on the device. Built for Android by `scripts/build-cpython-android.sh`. | https://www.python.org/ |
-| OpenSSL | 3.0.15 | Apache License 2.0 | Linked statically into CPython so its `ssl` module works, which is what lets yt-dlp speak HTTPS. Without it there is no extraction at all. | https://www.openssl.org/ |
-| QuickJS (quickjs-ng) | v0.10.1 | MIT | JavaScript runtime handed to yt-dlp as `--js-runtimes quickjs:<path>`. Some sites, YouTube above all, will not give up a stream URL until a JavaScript challenge is solved. | https://github.com/quickjs-ng/quickjs |
-| FFmpeg and ffprobe | 7.1 | LGPL-2.1-or-later, built with GPL and nonfree parts disabled | Muxing and remuxing into MP4, WebM and Matroska, stream copying, and inspecting the finished file for its tracks, duration and dimensions. Built by `scripts/build-ffmpeg-lgpl.sh`. | https://ffmpeg.org/ |
-| LAME (libmp3lame) | 3.100 | LGPL-2.1 | MP3 encoding, linked statically into the FFmpeg build. Used only when you pick MP3 as the audio output. | https://lame.sourceforge.io/ |
-| libopus | 1.5.2 | BSD 3-Clause | Opus encoding, linked statically into the FFmpeg build, for WebM and Matroska audio. | https://opus-codec.org/ |
-| yt-dlp-ejs | Current release, fetched at runtime | The Unlicense | The JavaScript challenge components yt-dlp asks for when it needs them. yt-dlp is started with `--remote-components ejs:github`, so these are downloaded from yt-dlp's official release channel on demand rather than stored in the APK. | https://github.com/yt-dlp/ejs |
+| youtubedl-android | 0.18.1 | GPL-3.0 | The Android wrapper the app calls. It starts yt-dlp as a process on the device, carries the Python runtime and the FFmpeg build, and exposes the Kotlin API for extraction, progress reporting and cancellation. | https://github.com/yausername/youtubedl-android |
+| yt-dlp | Official release, bundled and updatable at runtime | The Unlicense (public domain) | Extracts media information, lists the real available formats, and downloads the chosen streams. | https://github.com/yt-dlp/yt-dlp |
+| CPython | Bundled with the engine | PSF License Agreement 2.0 | The interpreter that runs the yt-dlp script on the device. | https://www.python.org/ |
+| FFmpeg and ffprobe | Bundled with the engine, LGPL build | LGPL-2.1-or-later | Muxing and remuxing into MP4, WebM and Matroska, stream copying, and inspecting the finished file for its tracks, duration and dimensions. | https://ffmpeg.org/ |
+| QuickJS | Bundled with the engine | MIT | JavaScript runtime used for the challenge some sites put in front of a stream URL, YouTube above all. | https://github.com/quickjs-ng/quickjs |
+| yt-dlp-ejs | Fetched at runtime by yt-dlp | The Unlicense | The JavaScript challenge components yt-dlp asks for when it needs them. yt-dlp is started with `--remote-components ejs:github`, so these come from yt-dlp's official release channel on demand rather than being stored in the APK. | https://github.com/yt-dlp/ejs |
 
 ## 2. Android and Kotlin libraries, linked into the APK
 
@@ -32,7 +30,7 @@ All Apache License 2.0, from the Android Open Source Project and JetBrains, unle
 | --- | --- | --- |
 | Kotlin standard library | 2.4.21 | The language runtime |
 | kotlinx.coroutines (core, android) | 1.10.2 | Concurrency for extraction, downloads and the queue |
-| kotlinx.serialization-json | 1.8.0 | Parsing the JSON that yt-dlp returns |
+| kotlinx.serialization-json | 1.8.0 | Parsing the JSON the engine returns |
 | androidx.core:core-ktx | 1.18.0 | Core Kotlin extensions |
 | androidx.core:core-splashscreen | 1.2.0 | The launch screen, per the current Android guidance |
 | androidx.activity:activity-compose | 1.10.1 | Compose entry point |
@@ -56,7 +54,7 @@ All three are under the SIL Open Font License 1.1, which allows bundling and red
 
 | Font | Weights | What it is used for | Source |
 | --- | --- | --- | --- |
-| IBM Plex Sans Arabic | 400, 500, 600, 700 | The main UI typeface. Chosen because it covers Arabic and Latin in one family, so the interface looks the same in both languages and works offline. | https://github.com/IBM/plex |
+| IBM Plex Sans Arabic | 400, 500, 600, 700 | The main UI typeface. It covers Arabic and Latin in one family, so the interface looks the same in both languages and works offline. | https://github.com/IBM/plex |
 | Space Grotesk | 400, 500, 700 | The LOADERS wordmark and brand headings only, never body text. | https://github.com/floriankarsten/space-grotesk |
 | JetBrains Mono | 400, 500 | The optional diagnostics log, where fixed-width matters. | https://github.com/JetBrains/JetBrainsMono |
 
@@ -77,9 +75,9 @@ None of this ends up in the app you install. It is listed so the toolchain is on
 
 ## 5. Licence compliance notes
 
-**GPL status.** `youtubedl-android` (GPL-3.0) was removed from the project. yt-dlp is now run as a child process of a bundled interpreter instead of being linked as a library, and the FFmpeg build disables every GPL and nonfree component. The build prints a check for this at the end of `build-ffmpeg-lgpl.sh`. Nothing GPL-3.0 is linked into the APK. The app's own GPL-3.0 licence is a choice, not an obligation.
+**The app is GPL-3.0, and so is its engine.** youtubedl-android is GPL-3.0 and is linked into the app, so the app as a whole is GPL-3.0. That is consistent: the source is public, the licence text is in [LICENSE](LICENSE), and anyone redistributing a build passes on the same rights.
 
-**FFmpeg, LGPL-2.1, static linking.** Android only allows an app to execute files from its native library directory, and only files named `lib*.so`, so FFmpeg is shipped as a static executable named `libffmpeg.so`. LGPL-2.1 section 6 requires that a user can relink the application against a modified FFmpeg. Two things make that possible: the build script archives the object files it produced (`build/ffmpeg-<abi>-objects.tar.gz`), and it pins the exact FFmpeg, LAME and libopus source versions it used. Ship that archive next to the app, and the sources are public at the URLs above.
+**FFmpeg, LGPL-2.1.** FFmpeg is used as an LGPL build with the GPL components disabled, so its obligations are the LGPL ones rather than the GPL ones. LGPL-2.1 section 6 asks that a user can relink the application against a modified FFmpeg. Keep the FFmpeg notices, say which build you shipped, and keep the means to relink available.
 
 **yt-dlp is public domain.** The Unlicense requires no attribution. It is credited here because the app would not exist without it.
 

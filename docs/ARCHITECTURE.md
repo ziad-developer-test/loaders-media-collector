@@ -31,7 +31,7 @@ Nothing in `ui/` calls the engine directly. Everything goes through `DownloadEng
 
 ## The engine
 
-Media extraction is yt-dlp. It is not linked as a library: it runs as a child process of a CPython interpreter bundled with the app. The launcher that starts the process, the interpreter, the JavaScript runtime and the FFmpeg build are all part of this project and are built by its own scripts.
+Media extraction is yt-dlp, through the standard [youtubedl-android](https://github.com/yausername/youtubedl-android) library. It is a Gradle dependency, not vendored code: the library bundles the yt-dlp executable and the Python runtime that runs it, provides the Kotlin API the app calls, and merges the native binaries into the APK.
 
 That shape is deliberate. The previous approach linked `youtubedl-android`, which is GPL-3.0 and pinned its own yt-dlp. Running yt-dlp as a process means the extractor can be updated on its own schedule, which matters because sites change and a stale extractor is a broken app.
 

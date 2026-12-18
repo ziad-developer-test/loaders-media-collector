@@ -4,8 +4,9 @@ LOADERS works on the device. There is no account, no sign-in, no server belongin
 
 ## What the app stores, and where
 
-- Settings in app-private storage through DataStore: theme, language, save folder, default quality, container and audio format, concurrency, Wi-Fi-only switches, notification preference.
-- Download tasks, the library index and the engine update history in a local Room database, also app-private.
+- Settings in app-private storage through DataStore: theme, language, save folder, default quality, container and audio format, concurrency, Wi-Fi-only switches, notification preference, and the browser's search engine, home page, JavaScript, cookie, Safe Browsing and external-link settings.
+- Download tasks, the library index, browser history and bookmarks, and the engine update history in a local Room database, also app-private.
+- The WebView's own cache and cookies, in app-private storage. A private tab uses a separate WebView profile, and its history and cookies are cleared when that tab goes away.
 - The diagnostics log, which records engine events such as "runtime ready", extraction timings and error codes. It stays on the device, is never uploaded, and has a clear button in Settings.
 - Downloaded files, either in app storage until you save them, or in the folder you chose.
 
@@ -13,9 +14,9 @@ Uninstalling the app removes everything in app-private storage. Files you alread
 
 ## Network requests the app makes
 
-1. The link you paste, and the media behind it. These requests go from your device to that site, the same as a browser would.
-2. Official release endpoints for engine updates: the GitHub release API and release downloads for yt-dlp, quickjs-ng and the yt-dlp challenge components. Only the version check happens on a normal launch; a download only happens when an update exists and you accept it.
-3. The icons in the platform strip are loaded from each platform's own CDN, so the strip shows the real marks rather than bundled copies. That means a request to those CDNs when the strip is displayed, which reveals your IP address to them, as any image on any web page would.
+1. The link you paste, the page you open in the in-app browser, the files you download from it, and the media behind them. These requests go from your device to that site, the same as a browser would.
+2. Official release endpoints for engine updates: the GitHub release API and release downloads for yt-dlp. Only the version check happens in the background; a download only happens when an update exists and you accept it.
+3. The search engine you pick in the browser, when you search from the address bar instead of typing an address.
 
 Nothing else. There is no telemetry endpoint to send anything to.
 
@@ -28,6 +29,8 @@ Nothing else. There is no telemetry endpoint to send anything to.
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC` | Keep a download running while the app is in the background, with a notification you can see and control. Android requires the service type to be declared |
 | `POST_NOTIFICATIONS` | Show download progress and the pause and cancel controls. Asked for at runtime, and the app works without it |
 | `RECEIVE_BOOT_COMPLETED` | Restore the download queue after a restart, when there is unfinished work |
+
+The in-app browser adds no permission of its own: it reaches the network with the same `INTERNET` access the downloads use.
 
 The app asks for no storage permission: files are written through MediaStore or the system folder picker, which do not need one. It does not request location, contacts, camera, microphone or the advertising identifier.
 

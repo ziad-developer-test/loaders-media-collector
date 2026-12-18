@@ -11,6 +11,8 @@ One checkout and one Gradle command. The engine, its Python runtime and its FFmp
 
 Set `ANDROID_HOME` to your SDK path, or let Android Studio do it for you.
 
+There is nothing else to configure. The app needs no API keys, no `.env` file and no account: the only thing it talks to at build time is Maven Central and the Google Maven repository. The Google Services Gradle Plugin is applied so the project can take a Firebase configuration later, but no `google-services.json` ships here, and the build is set to warn and continue without one.
+
 ## Build
 
 ```bash
@@ -50,6 +52,8 @@ No keystore is in this repository, and none should ever be committed. The keysto
 **16 KB page size.** If you replace or rebuild any native library yourself, it has to be linked with `-Wl,-z,max-page-size=16384`, or Android 15 devices with 16 KB pages will refuse to load it.
 
 **Engine updates.** yt-dlp is updated at runtime from its official releases, not by rebuilding the app. If a site breaks, check for an engine update in Settings before changing code.
+
+**Missing `google-services.json`.** Expected. The plugin is configured to warn and carry on, so a fresh clone builds without a Firebase project.
 
 ## Tests
 

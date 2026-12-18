@@ -64,16 +64,16 @@ fun LicensesScreen(
     OpenSourceLicenseInfo(
       name = "FFmpeg / ffprobe",
       version = "0.18.1-ffmpeg",
-      licenseName = "LGPL / GPL (per build configuration)",
+      licenseName = "GPL-3.0",
       repositoryUrl = "https://ffmpeg.org/",
       notice = "Media container muxing, stream processing, and media inspection toolkit.",
     ),
     OpenSourceLicenseInfo(
       name = "yt-dlp-ejs",
-      version = "0.18.1-ejs",
+      version = "Fetched at runtime",
       licenseName = "The Unlicense / MIT / ISC",
       repositoryUrl = "https://github.com/yt-dlp/ejs",
-      notice = "External JavaScript challenge solver components bundled for yt-dlp.",
+      notice = "JavaScript challenge components yt-dlp fetches itself at runtime, from its own release channel.",
     ),
     OpenSourceLicenseInfo(
       name = "QuickJS",

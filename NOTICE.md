@@ -7,7 +7,7 @@ This file records every third-party component the app uses, the licence it is un
 Two things are worth stating up front, because they are the questions a reviewer asks first:
 
 - The media engine is youtubedl-android, which is GPL-3.0. The app is GPL-3.0 as well, so the two agree, and the complete source of the app is published in this repository. Anyone who distributes a build of LOADERS takes on the same obligations the engine already carries.
-- FFmpeg ships as an LGPL build with its GPL components disabled, so the FFmpeg part of the app carries LGPL-2.1 obligations rather than GPL ones. Distributing a build means keeping those notices and keeping relinking against a modified FFmpeg possible. See the compliance notes at the end.
+- FFmpeg ships as a GPL build, not an LGPL one. The `ffmpeg` artifact of youtubedl-android carries FFmpeg compiled with `--enable-gpl` and `--enable-version3`, together with libx264 and libx265, which is why that artifact is under the GPL. That is fine here: the app is GPL-3.0, so the licence of the FFmpeg inside it is the same licence as the app. See the compliance notes at the end.
 
 ## 1. Media engine, bundled in the APK
 
@@ -18,9 +18,9 @@ These are the components that do the extraction, downloading, merging and inspec
 | youtubedl-android | 0.18.1 | GPL-3.0 | The Android wrapper the app calls. It starts yt-dlp as a process on the device, carries the Python runtime and the FFmpeg build, and exposes the Kotlin API for extraction, progress reporting and cancellation. | https://github.com/yausername/youtubedl-android |
 | yt-dlp | Official release, bundled and updatable at runtime | The Unlicense (public domain) | Extracts media information, lists the real available formats, and downloads the chosen streams. | https://github.com/yt-dlp/yt-dlp |
 | CPython | Bundled with the engine | PSF License Agreement 2.0 | The interpreter that runs the yt-dlp script on the device. | https://www.python.org/ |
-| FFmpeg and ffprobe | Bundled with the engine, LGPL build | LGPL-2.1-or-later | Muxing and remuxing into MP4, WebM and Matroska, stream copying, and inspecting the finished file for its tracks, duration and dimensions. | https://ffmpeg.org/ |
+| FFmpeg and ffprobe | Bundled with the engine, GPL build | GPL-3.0 (built with `--enable-gpl` and `--enable-version3`) | Muxing and remuxing into MP4, WebM and Matroska, stream copying, and inspecting the finished file for its tracks, duration and dimensions. | https://ffmpeg.org/ |
 | QuickJS | Bundled with the engine | MIT | JavaScript runtime used for the challenge some sites put in front of a stream URL, YouTube above all. | https://github.com/quickjs-ng/quickjs |
-| yt-dlp-ejs | Fetched at runtime by yt-dlp | The Unlicense | The JavaScript challenge components yt-dlp asks for when it needs them. yt-dlp is started with `--remote-components ejs:github`, so these come from yt-dlp's official release channel on demand rather than being stored in the APK. | https://github.com/yt-dlp/ejs |
+| yt-dlp-ejs | Fetched by yt-dlp at runtime | The Unlicense | The JavaScript challenge components yt-dlp asks for when it needs them. yt-dlp is started with `--remote-components ejs:github`, so these come from yt-dlp's official release channel on demand rather than being stored in the APK. The app does not fetch or verify them itself; they are yt-dlp's own runtime components. | https://github.com/yt-dlp/ejs |
 
 ## 2. Android and Kotlin libraries, linked into the APK
 
@@ -41,10 +41,11 @@ All Apache License 2.0, from the Android Open Source Project and JetBrains, unle
 | androidx.compose.ui:ui-tooling-preview | BOM | Compose previews |
 | androidx.lifecycle:lifecycle-runtime-ktx, lifecycle-runtime-compose, lifecycle-viewmodel-compose | 2.8.7 | Lifecycle-aware state and ViewModels |
 | androidx.navigation:navigation-compose | 2.8.9 | Screen navigation |
-| androidx.room:room-runtime, room-ktx | 2.7.0 | Local database for download tasks, the library and update history |
+| androidx.room:room-runtime, room-ktx | 2.7.0 | Local database for download tasks, the library index, browser history and bookmarks, and update history |
 | androidx.room:room-compiler | 2.7.0 | Room code generation at build time (KSP) |
 | androidx.work:work-runtime-ktx | 2.10.0 | Deferrable work, including periodic engine update checks |
 | androidx.datastore:datastore-preferences | 1.1.7 | Settings storage |
+| androidx.webkit:webkit | 1.14.0 | The WebView features the in-app browser needs: a separate profile for private tabs, Safe Browsing, and algorithmic darkening |
 | OkHttp | 4.10.0 | HTTP client for release checks and verified update downloads |
 | Coil (coil-compose) | 2.7.0 | Loading thumbnails and images in Compose |
 
@@ -66,7 +67,9 @@ None of this ends up in the app you install. It is listed so the toolchain is on
 | --- | --- | --- | --- |
 | Android Gradle Plugin | 9.1.1 | Apache-2.0 | Building the app |
 | Gradle | 9.3.1 (wrapper) | Apache-2.0 | Build system |
+| Kotlin Gradle plugin, with the Compose and serialization compilers | 2.4.21 | Apache-2.0 | Compiling Kotlin, Compose and the serializable models |
 | KSP | 2.3.14 | Apache-2.0 | Room code generation |
+| Google Services Gradle Plugin | 4.5.0 | Apache-2.0 | Applied for optional Firebase configuration. No `google-services.json` ships with this project, and the build is configured to warn and continue without one |
 | foojay toolchain resolver | 1.0.0 | Apache-2.0 | Provisioning the right JDK for the build |
 | JUnit | 4.13.2 | Eclipse Public License 1.0 | Unit tests |
 | Robolectric | 4.16.1 | MIT | JVM tests that need Android resources |
@@ -77,7 +80,7 @@ None of this ends up in the app you install. It is listed so the toolchain is on
 
 **The app is GPL-3.0, and so is its engine.** youtubedl-android is GPL-3.0 and is linked into the app, so the app as a whole is GPL-3.0. That is consistent: the source is public, the licence text is in [LICENSE](LICENSE), and anyone redistributing a build passes on the same rights.
 
-**FFmpeg, LGPL-2.1.** FFmpeg is used as an LGPL build with the GPL components disabled, so its obligations are the LGPL ones rather than the GPL ones. LGPL-2.1 section 6 asks that a user can relink the application against a modified FFmpeg. Keep the FFmpeg notices, say which build you shipped, and keep the means to relink available.
+**FFmpeg is a GPL build.** The `ffmpeg` artifact of youtubedl-android bundles FFmpeg built with `--enable-gpl` and `--enable-version3`, together with the GPL-only libraries libx264 and libx265. So the FFmpeg inside the APK is GPL-3.0, not LGPL. Nothing here is a problem for this project, because the app is GPL-3.0 as well: a redistributor of a LOADERS build is already passing on the GPL, and the FFmpeg part adds no obligation the app does not already carry. What a redistributor does owe is the corresponding source: the app's source is this repository, and the FFmpeg build is the unmodified `ffmpeg` package the engine library publishes to Maven Central.
 
 **yt-dlp is public domain.** The Unlicense requires no attribution. It is credited here because the app would not exist without it.
 

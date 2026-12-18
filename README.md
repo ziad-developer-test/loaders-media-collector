@@ -2,7 +2,7 @@
 
 LOADERS is an Android app for saving video and audio from links. Paste a link, see the formats the source actually returns, pick one, and keep the file. All of it runs on the phone.
 
-The app is written in Kotlin with Jetpack Compose. Media extraction is done by [yt-dlp](https://github.com/yt-dlp/yt-dlp) running on a CPython interpreter bundled with the app, and muxing, merging and file inspection are done by an LGPL build of FFmpeg. There is no account, no backend and no analytics.
+The app is written in Kotlin with Jetpack Compose. Media extraction is done by [yt-dlp](https://github.com/yt-dlp/yt-dlp) running on a CPython interpreter bundled with the app, and muxing, merging and file inspection are done by a GPL build of FFmpeg that ships with the engine library. There is no account, no backend and no analytics.
 
 
 ## What it does
@@ -13,9 +13,11 @@ The app is written in Kotlin with Jetpack Compose. Media extraction is done by [
 
 **Downloads continue in the background.** A foreground service with a notification you can pause, resume or cancel from. Tasks survive leaving the app, and a failed task can be retried without starting over: partial downloads resume when the source supports it, and a failed merge keeps its temporary files.
 
-**The engine updates without an app release.** yt-dlp and the JavaScript challenge solver are fetched from yt-dlp's official release channel, checked against a SHA-256 published with the release, and rolled back if the new version fails a health check. The native parts, CPython, FFmpeg and QuickJS, only change with a signed app release, because Android does not let an app replace its own executables.
+**The engine updates without an app release.** The yt-dlp binary is downloaded from yt-dlp's official GitHub releases, checked against the SHA-256 published with that release, and rolled back if the new version fails a health check. The JavaScript challenge components are fetched by yt-dlp itself, when a site asks for them. The native parts, CPython, FFmpeg and QuickJS, only change with a signed app release, because Android does not let an app replace its own executables.
 
-**Library and history.** Search, sort by date, name or size, open, share, save a copy, and a clear warning when a file has been removed from storage outside the app.
+**A browser, so you can stay in the app.** Tabs, bookmarks and history, with a search engine you pick. From any page you can hand the address to the extractor and get the same format sheet the home screen gives you, and a direct link to a file is downloaded by the browser itself. JavaScript, cookies and Safe Browsing can each be turned off, a private tab keeps no history and no bookmarks, and external links can be set to ask first.
+
+**Library and history.** The Downloads tab is also the library once a file is finished: search, sort by date, name or size, open, share, save a copy, and a clear warning when a file has been removed from storage outside the app.
 
 **Arabic and English.** Full RTL layout, with the language following the system unless you pick one.
 
@@ -26,6 +28,8 @@ The app is written in Kotlin with Jetpack Compose. Media extraction is done by [
 ## Supported sources
 
 Any link yt-dlp can extract. On top of that, URL handling, format selection and error mapping are tuned and unit tested for twelve platforms: TikTok, Pinterest, Instagram, Facebook, YouTube, X, Reddit, Vimeo, Twitch, Snapchat, Telegram and Dailymotion. [docs/PLATFORMS.md](docs/PLATFORMS.md) lists the URL forms, the known limits and the current verification status of each.
+
+[docs/platform-compatibility.md](docs/platform-compatibility.md) is the verification matrix for the build that ships: the exact engine versions, which behaviours are covered by automated tests, and which still need a real device.
 
 Private, age-restricted and login-only content is reported as such. The app does not try to get around it.
 
@@ -45,22 +49,23 @@ The engine comes from Maven Central as an ordinary Gradle dependency, so there i
 
 ```
 app/src/main/java/com/example/
-  core/        errors, diagnostics log, locale, network state
+  core/        errors, diagnostics log, locale, network state, URL safety
   data/        Room database, DataStore settings, repositories
   domain/      models, format selection rules, update contracts
   engine/      yt-dlp engine and the per-platform providers
   media/       FFmpeg merge and MediaStore saving
   download/    queue, foreground service, boot receiver
+  browser/     in-app browser: tabs, history, bookmarks, direct downloads
   updates/     official component update checks and verification
   ui/          Compose screens, components and theme
-docs/          architecture, build steps, platform matrix, privacy
+docs/          architecture, build steps, platform matrix, privacy, verification matrix
 ```
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the pieces fit and why the engine is packaged the way it is.
 
 ## Privacy
 
-The app works on the device. Links, filenames and download history stay in the app's own storage. The only network requests are to the source you paste and to official release endpoints for engine updates. [docs/PRIVACY.md](docs/PRIVACY.md) has the detail, including every permission the app asks for and why.
+The app works on the device. Links, filenames, download history and browser history stay in the app's own storage. The only network requests are to the source you paste or open, to the release endpoints used for engine updates, and to the search engine you pick in the browser. [docs/PRIVACY.md](docs/PRIVACY.md) has the detail, including every permission the app asks for and why.
 
 ## Licence
 

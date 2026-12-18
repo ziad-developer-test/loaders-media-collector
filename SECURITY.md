@@ -18,4 +18,4 @@ Problems in yt-dlp itself belong in the [yt-dlp issue tracker](https://github.co
 
 ## What the app does not do
 
-It holds no account credentials, no API keys and no user data beyond what it needs locally. It does not execute code from the network: engine updates are the yt-dlp script and JavaScript challenge components, downloaded over HTTPS from official release channels and checked against a published SHA-256 before they are used, with rollback if the check or the health check fails.
+It holds no account credentials and no API keys, and no user data beyond what it needs locally. The one piece of code it downloads is the yt-dlp binary, which it takes only from yt-dlp's official GitHub release over HTTPS, checks against the SHA-256 that release publishes, and rolls back if the new version fails a health check. The JavaScript challenge components yt-dlp needs are fetched by yt-dlp itself at runtime, from yt-dlp's own release channel.

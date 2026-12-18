@@ -14,6 +14,7 @@ First release.
 - Background downloads through a foreground service, with pause, resume, cancel and retry from the notification
 - Resume of partial downloads where the source supports it, and kept temporary files when a merge fails so a retry does not start over
 - Library with search, sort by date, name or size, open, share and save a copy, and a warning when a file has been removed from storage outside the app
+- In-app browser with tabs, bookmarks and history, a choice of search engine, JavaScript and cookie switches, a private tab that keeps nothing, and a hand-off that sends the page you are on to the format sheet
 - Engine updates from the official release channel, verified before use, with rollback if a new version fails
 - Arabic and English interface with full RTL layout, and light, dark or system theme
 - Save to Downloads, to the gallery, or to any folder chosen through the system picker

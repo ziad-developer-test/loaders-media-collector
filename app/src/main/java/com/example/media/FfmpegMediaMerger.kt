@@ -701,7 +701,7 @@ class FfmpegMediaMerger(
   /**
    * Hardware/platform H.264 Surface-to-Surface transcoder using Android MediaCodec + MediaMuxer.
    * Ensures VP9/AV1/HEVC/10-bit videos can still be normalized to WhatsApp-compatible H.264 MP4
-   * even when bundled LGPL FFmpeg lacks libx264.
+   * through the platform encoder rather than relying on FFmpeg's libx264.
    */
   private fun transcodeVideoTrackWithMediaCodec(sourceFile: File, outputFile: File): Result<File> {
     val extractor = MediaExtractor()

@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LOADERS</string>
+    <string name="brand_wordmark">LOADERS</string>
+    <string name="brand_tagline">Media Collector</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_browser">Browser</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_url_label">Search or media link</string>
+    <string name="home_url_placeholder">Search anything or paste a media link</string>
+    <string name="home_paste_button">Paste</string>
+    <string name="home_clear_button">Clear</string>
+    <string name="home_search_button">Search</string>
+    <string name="home_analyze_button">Analyze link</string>
+    <string name="home_analyzing">Analyzing link…</string>
+    <string name="phase_checking_link">Checking link…</string>
+    <string name="phase_fetching_formats">Fetching available qualities…</string>
+    <string name="phase_analysis_complete">Analysis complete</string>
+    <string name="phase_saving">Saving…</string>
+    <string name="home_active_downloads_title">Active downloads</string>
+    <string name="home_view_all">View all</string>
+    <string name="home_recent_history_shortcut">Saved library (%1$d)</string>
+    <string name="home_empty_title">Ready when you are</string>
+    <string name="home_empty_body">LOADERS supports a wide range of video sites and platforms, and every link is verified before downloading.</string>
+    <string name="home_clipboard_detected">Link found in clipboard</string>
+    <string name="home_clipboard_paste_action">Paste link</string>
+
+    <!-- Format Sheet -->
+    <string name="format_sheet_title">Select quality &amp; format</string>
+    <string name="format_preset_best">Best available (video + audio)</string>
+    <string name="format_preset_best_mp4">Best MP4 (video + audio)</string>
+    <string name="format_preset_audio">Audio only</string>
+    <string name="format_manual_header">Available source formats</string>
+    <string name="format_type_muxed">Video + Audio</string>
+    <string name="format_type_video_only">Video only · auto-merged with audio</string>
+    <string name="format_type_audio_only">Audio only</string>
+    <string name="format_size_unknown">Size unknown</string>
+    <string name="format_fps_suffix">%1$d fps</string>
+    <string name="format_download_action">Start download</string>
+    <string name="format_close">Close</string>
+    <string name="format_duration_unknown">Unknown duration</string>
+    <string name="format_channel_unknown">Unknown publisher</string>
+    <string name="format_no_formats">No compatible downloadable formats were returned by this source.</string>
+    <string name="format_save_to_label">Save to: %1$s</string>
+    <string name="format_mode_video">Video</string>
+    <string name="format_mode_audio">Audio only</string>
+    <string name="format_audio_output_label">Audio format</string>
+    <string name="audio_format_mp3">MP3</string>
+    <string name="audio_format_m4a">M4A</string>
+    <string name="audio_format_opus">Opus</string>
+    <string name="format_audio_bitrate_label">Bitrate</string>
+    <string name="format_audio_sample_rate_label">Sample rate</string>
+    <string name="audio_quality_original">Original</string>
+    <string name="audio_kbps_value">%1$d kbps</string>
+    <string name="audio_khz_value">%1$s kHz</string>
+    <string name="format_audio_upscale_warning">Source stream is around %1$d kbps; converting to %2$d kbps increases file size without restoring lost audio detail.</string>
+    <string name="format_audio_estimated_size">~%1$s (est.)</string>
+    <string name="format_audio_badge_original">Original</string>
+    <string name="format_audio_badge_converted">Converted</string>
+    <string name="format_audio_mono">Mono</string>
+    <string name="format_audio_stereo">Stereo</string>
+    <string name="format_audio_channels_count">%1$d ch</string>
+    <string name="format_include_audio_label">Include audio track</string>
+    <string name="format_video_only_silent_mode">Video only (muted)</string>
+    <string name="format_type_video_silent">Video only (no audio)</string>
+    <string name="format_no_audio_warning">Source does not provide an audio track for this video. Switch off "Include audio" to download video only.</string>
+
+    <!-- Downloads & States -->
+    <string name="downloads_title">Downloads</string>
+    <string name="downloads_library_title">Downloads &amp; Library</string>
+    <string name="downloads_filter_all">All</string>
+    <string name="downloads_filter_active">Active</string>
+    <string name="downloads_filter_completed">Library (%1$d)</string>
+    <string name="downloads_filter_failed">Failed</string>
+    <string name="downloads_search_hint">Search downloads &amp; saved files</string>
+    <string name="downloads_search_empty_title">No matching items</string>
+    <string name="downloads_search_empty_body">No downloads or saved files match your current search.</string>
+    <string name="downloads_empty_title">No download tasks</string>
+    <string name="downloads_empty_body">Tasks you start and completed media saved in your library will appear here.</string>
+
+    <string name="status_queued">Queued</string>
+    <string name="status_extracting">Analyzing</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_downloading">Downloading</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_merging">Merging video &amp; audio</string>
+    <string name="status_verifying">Verifying</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_failed">Failed</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_retry_waiting">Waiting to retry</string>
+    <string name="status_resume_unsupported">Resume unsupported</string>
+
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_open">Open</string>
+    <string name="action_save_copy">Save to folder</string>
+    <string name="action_save_to_device">Save to device</string>
+    <string name="action_share">Share</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_details">Details</string>
+
+    <string name="task_progress_bytes">%1$s / %2$s</string>
+    <string name="task_progress_downloaded_only">%1$s downloaded</string>
+    <string name="task_eta_estimate">Est. %1$s</string>
+    <string name="task_resume_supported_label">Resume supported</string>
+    <string name="task_resume_unsupported_note">Resume is not supported by this source; restarting downloads from the beginning.</string>
+    <string name="task_pending_device_save">Verified in app storage · tap Save to device</string>
+    <string name="task_save_to_device_success">Saved to device</string>
+
+    <string name="delete_task_dialog_title">Remove download</string>
+    <string name="delete_task_dialog_message">Do you want to remove only the task entry from history, or delete the downloaded file as well?</string>
+    <string name="delete_entry_only">Remove entry only</string>
+    <string name="delete_with_file">Delete entry &amp; file</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_confirm">Confirm</string>
+
+    <!-- Library -->
+    <string name="library_title">Library</string>
+    <string name="library_search_hint">Search downloaded files</string>
+    <string name="library_sort_newest">Newest first</string>
+    <string name="library_sort_oldest">Oldest first</string>
+    <string name="library_sort_name">By name</string>
+    <string name="library_sort_size">By size</string>
+    <string name="library_empty_title">Library is empty</string>
+    <string name="library_empty_body">Completed and verified media saved by LOADERS will be listed here.</string>
+    <string name="library_search_empty_title">No matching files</string>
+    <string name="library_search_empty_body">No saved files match your current search.</string>
+    <string name="library_clear_search">Clear search</string>
+    <string name="library_open_folder">Open folder</string>
+    <string name="library_file_missing">File no longer exists at its saved location.</string>
+    <string name="library_file_missing_badge">Missing from device storage</string>
+    <string name="library_missing_banner">%1$d saved file(s) are no longer found on storage</string>
+    <string name="library_clean_missing">Clean missing</string>
+    <string name="library_cleaned_missing_msg">Removed %1$d missing record(s) from library</string>
+    <string name="library_no_player">No compatible app found to open this file type.</string>
+    <string name="library_share_failed">Could not share this file.</string>
+    <string name="share_preparing_mp4_title">Preparing video for sharing</string>
+    <string name="share_preparing_mp4_body">Converting video to universal MP4 (H.264/AAC) so WhatsApp and other apps accept it…</string>
+    <string name="library_save_copy_success">Saved a local copy on your device</string>
+    <string name="library_save_copy_failed">Could not save a copy to the selected folder.</string>
+    <string name="library_saved_to_device">Saved on device: %1$s</string>
+    <string name="library_deleted_msg">Removed from library</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_appearance">Appearance &amp; Language</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_language_label">Language</string>
+    <string name="lang_system">System default</string>
+    <string name="lang_arabic">العربية</string>
+    <string name="lang_english">English</string>
+
+    <string name="settings_section_downloads">Downloads &amp; Storage</string>
+    <string name="settings_save_folder_label">Default save location</string>
+    <string name="save_loc_downloads">Downloads/LOADERS</string>
+    <string name="save_loc_movies">Movies/LOADERS (Device Gallery)</string>
+    <string name="save_loc_custom">Custom folder (SAF)</string>
+    <string name="settings_choose_custom_folder">Choose folder</string>
+    <string name="settings_default_quality_label">Default quality preset</string>
+    <string name="settings_preferred_container_label">Preferred container</string>
+    <string name="settings_audio_output_label">Default audio format</string>
+    <string name="settings_audio_bitrate_label">Default audio bitrate</string>
+    <string name="settings_audio_sample_rate_label">Default sample rate</string>
+    <string name="settings_auto_save_label">Auto-save to device</string>
+    <string name="settings_auto_save_desc">Save verified files automatically to your device folder, or turn off to keep them in app storage until you save manually</string>
+    <string name="container_auto">Source default</string>
+    <string name="container_mp4">MP4</string>
+    <string name="container_webm">WebM</string>
+    <string name="settings_wifi_only_downloads">Download over Wi-Fi only</string>
+    <string name="settings_wifi_only_downloads_desc">Pause or hold downloads when on metered cellular networks</string>
+    <string name="settings_concurrent_downloads">Concurrent downloads</string>
+    <string name="settings_notifications_enabled">Download notifications</string>
+    <string name="settings_notifications_desc">Show background progress and quick controls</string>
+    <string name="settings_cleanup_temp">Clean temporary files after success</string>
+    <string name="settings_cleanup_temp_desc">Remove intermediate audio/video fragments after verification</string>
+
+    <string name="settings_section_engines">Updates</string>
+    <string name="settings_check_updates_now">Check for updates</string>
+    <string name="settings_update_now">Update now</string>
+    <string name="settings_update_now_with_size">Update now (%1$s)</string>
+    <string name="settings_update_checking">Checking…</string>
+    <string name="settings_update_updating">Updating…</string>
+    <string name="update_phase_downloading">Downloading · %1$d%% (%2$s / %3$s · %4$s)</string>
+    <string name="update_phase_downloading_unknown">Downloading · %1$s (%2$s)</string>
+    <string name="update_phase_verifying">Verifying SHA-256…</string>
+    <string name="update_phase_installing">Installing…</string>
+    <string name="settings_update_status_up_to_date">You are using the latest version</string>
+    <string name="settings_update_status_available">Update available · v%1$s</string>
+    <string name="settings_update_status_available_size">Update available · v%1$s (%2$s)</string>
+    <string name="settings_update_status_unavailable">Unable to verify updates</string>
+    <string name="settings_wifi_only_updates">Updates over Wi-Fi only</string>
+    <string name="settings_auto_check_updates">Auto-check updates</string>
+    <string name="settings_rollback_action">Rollback last update</string>
+    <string name="settings_rollback_dialog_title">Rollback last update?</string>
+    <string name="settings_rollback_dialog_body">Restore the previous verified version if the latest update caused playback or extraction issues.</string>
+    <string name="settings_rollback_success">Previous version restored</string>
+    <string name="settings_update_success">Updated to version %1$s</string>
+    <string name="updates_auto_rollback_notice">An issue occurred with the update; the previous version was restored.</string>
+
+    <string name="settings_section_about">About, License &amp; Repository</string>
+    <string name="settings_crafted_by">Crafted with love by Ziad Yahya</string>
+    <string name="settings_app_license_title">App license</string>
+    <string name="settings_app_license_accepted_desc">Accepted · English (LICENSE) &amp; Arabic (LICENSE-ar.md)</string>
+    <string name="settings_app_license_pending_desc">Approval required · Review and accept the license</string>
+    <string name="settings_app_repo_title">App repository</string>
+    <string name="settings_app_repo_open_failed">No compatible browser app found to open link.</string>
+    <string name="settings_licenses_title">Open source licenses &amp; sources</string>
+    <string name="settings_licenses_desc">Libraries, versions, repositories, and license notices</string>
+    <string name="settings_privacy_title">Privacy &amp; responsible use</string>
+    <string name="settings_privacy_body">LOADERS processes links and downloads directly on your device. No account is required, and no links or download history are collected by a LOADERS server. Update checks contact only official verified release endpoints. You are responsible for ensuring you have the right or permission to download content; LOADERS does not bypass DRM or paid access controls.</string>
+
+    <!-- App License Dialog -->
+    <string name="license_dialog_title">App License</string>
+    <string name="license_dialog_subtitle">Please review and accept the LOADERS license agreement to continue.</string>
+    <string name="license_dialog_accepted_badge">Accepted</string>
+    <string name="license_tab_english">English</string>
+    <string name="license_tab_arabic">العربية</string>
+    <string name="license_loading">Loading license text…</string>
+    <string name="license_load_error">Could not load the license text right now. Check your connection or open the direct link below.</string>
+    <string name="license_retry">Retry</string>
+    <string name="license_open_english_link">Open LICENSE</string>
+    <string name="license_open_arabic_link">Open LICENSE-ar.md</string>
+    <string name="license_open_repo_link">Repository</string>
+    <string name="license_accept_action">Agree &amp; Continue</string>
+    <string name="license_decline_exit">Decline &amp; Exit</string>
+    <string name="license_accepted_toast">App license accepted</string>
+
+    <!-- Components & Updates -->
+    <string name="components_title">Engine Components</string>
+    <string name="components_check_all">Check all</string>
+    <string name="components_installed_ver">Installed: %1$s</string>
+    <string name="components_latest_ver">Latest stable: %1$s</string>
+    <string name="components_last_checked">Last checked: %1$s</string>
+    <string name="components_never_checked">Never</string>
+    <string name="components_source_label">Official source: %1$s</string>
+    <string name="components_size_label">Update size: %1$s</string>
+    <string name="components_changelog">Changelog</string>
+    <string name="components_update_action">Update</string>
+    <string name="components_bundled_note">Bundled in app binary; updated via signed app releases</string>
+    <string name="components_runtime_note">Downloaded on demand and verified with SHA-256 only when an update exists</string>
+    <string name="components_needed_summary_title">Incremental updates ready (%1$s)</string>
+    <string name="components_needed_summary_body">Only changed runtime components are downloaded instead of re-bundling native libraries.</string>
+    <string name="components_up_to_date_summary_title">Runtime engines are up to date</string>
+    <string name="components_up_to_date_summary_body">Runtime engines (yt-dlp and JS solvers) download updates on demand. Native libraries (FFmpeg, Python) stay inside signed releases per Android security rules.</string>
+    <string name="components_update_needed_action">Update needed (%1$s)</string>
+    <string name="components_update_needed_no_size">Update needed</string>
+    <string name="components_update_success">Updated %1$s to %2$s</string>
+    <string name="components_rollback_success">Restored previous version of %1$s</string>
+    <string name="components_check_completed">Update check completed</string>
+    <string name="components_rollback">Rollback</string>
+    <string name="components_history_title">Update history</string>
+    <string name="components_no_history">No update attempts recorded yet.</string>
+    <string name="update_status_up_to_date">Up to date</string>
+    <string name="update_status_available">Update available</string>
+    <string name="update_status_checking">Checking…</string>
+    <string name="update_status_failed">Check failed</string>
+    <string name="update_status_unavailable">Unable to verify (offline)</string>
+    <string name="update_status_updating">Updating…</string>
+    <string name="update_blocked_active_download">Cannot update engine while a download is active.</string>
+
+    <!-- Licenses -->
+    <string name="licenses_title">Licenses &amp; Sources</string>
+    <string name="licenses_open_repo">Open repository</string>
+    <string name="licenses_loaders_desc">Official LOADERS application repository and license (English &amp; Arabic).</string>
+
+    <!-- Errors & Messages -->
+    <string name="error_invalid_url">Please enter a valid http or https link.</string>
+    <string name="error_unsupported_source">This source is not currently supported.</string>
+    <string name="error_private_or_restricted">This content is private, age-restricted, or requires access the app does not provide.</string>
+    <string name="error_extract_failed">Could not extract available formats from this link.</string>
+    <string name="error_no_suitable_format">No suitable video and audio format was found.</string>
+    <string name="error_url_expired">Media URL expired; re-analyzing link…</string>
+    <string name="error_insufficient_storage">Not enough free storage space available.</string>
+    <string name="error_storage_save_failed">Could not save the file to the chosen destination folder. Try Downloads/LOADERS or re-select the folder.</string>
+    <string name="error_network_lost">Network connection lost.</string>
+    <string name="error_wifi_required">Waiting for Wi-Fi connection per your settings.</string>
+    <string name="error_merge_failed">Failed to merge video and audio tracks. Temporary files were kept so you can retry.</string>
+    <string name="error_verify_failed">Output file verification failed (missing audio or video track).</string>
+    <string name="error_resume_unsupported">This source does not support resuming partial downloads.</string>
+    <string name="error_engine_incompatible">The source blocked this request or requires a newer update. Check for updates in Settings and retry.</string>
+    <string name="error_update_check_failed">Could not verify component update from official source.</string>
+    <string name="error_checksum_mismatch">Downloaded update failed SHA-256 integrity verification and was discarded.</string>
+    <string name="error_source_no_audio">Source does not provide an available audio track.</string>
+    <string name="error_mp3_encoding_failed">Could not encode audio to MP3. Please select M4A instead.</string>
+    <string name="error_rate_limited">Too many requests right now (HTTP 429). Please wait a moment and retry.</string>
+    <string name="error_pinterest_paused">Pinterest support is temporarily paused while extraction is being fixed.</string>
+    <string name="share_invalid_link_error">No valid http or https link was found in the shared content.</string>
+    <string name="share_unsafe_link_blocked">Blocked an unsafe or local network link from sharing.</string>
+    <string name="share_unsupported_file">This shared file type is not supported. Share a video file or media link.</string>
+    <string name="share_local_video_title">Shared local video</string>
+    <string name="share_local_video_badge">Device video · not an internet link</string>
+    <string name="share_local_video_multiple_count">%1$d video files (%2$s)</string>
+    <string name="share_local_video_save_action">Save to LOADERS</string>
+    <string name="share_local_video_saving">Saving to device…</string>
+    <string name="share_local_video_saved_msg">Saved %1$d video(s) to LOADERS folder</string>
+    <string name="share_local_video_failed">Could not read or save the shared video file.</string>
+    <string name="external_popup_title">Quick Download</string>
+    <string name="external_popup_analyzing_body">Fetching available video and audio qualities…</string>
+    <string name="error_open_in_browser">Open in Browser</string>
+    <string name="error_copy_link">Copy link</string>
+    <string name="link_copied_msg">Link copied</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_downloads_name">Active Downloads</string>
+    <string name="notif_channel_downloads_desc">Progress and controls for background media downloads</string>
+    <string name="notif_channel_updates_name">Engine Updates</string>
+    <string name="notif_channel_updates_desc">Notifications for verified engine component checks</string>
+    <string name="notif_permission_rationale">Notifications let you see download progress and pause or cancel tasks from the notification shade.</string>
+    <string name="notif_permission_allow">Allow notifications</string>
+    <string name="notif_downloading_title">Downloading · %1$s</string>
+    <string name="notif_merging_title">Merging tracks · %1$s</string>
+    <string name="notif_completed_title">Saved · %1$s</string>
+    <string name="notif_failed_title">Failed · %1$s</string>
+
+    <!-- Browser -->
+    <string name="home_browser_title">In-App Browser</string>
+    <string name="home_browser_subtitle">Browse websites &amp; analyze media directly</string>
+    <string name="home_browser_open">Open Browser</string>
+
+    <string name="browser_title">Browser</string>
+    <string name="browser_address_hint">Search or enter website URL</string>
+    <string name="browser_back_app">Back to LOADERS</string>
+    <string name="browser_page_back">Back</string>
+    <string name="browser_page_forward">Forward</string>
+    <string name="browser_reload">Reload</string>
+    <string name="browser_stop">Stop</string>
+    <string name="browser_home">Browser Home</string>
+    <string name="browser_tabs_count">%1$d tabs</string>
+    <string name="browser_paste_go">Paste link</string>
+    <string name="browser_clear_address">Clear address</string>
+    <string name="browser_go">Search</string>
+    <string name="browser_more_menu">More options</string>
+    <string name="browser_analyze_media">Analyze Media</string>
+    <string name="browser_analyzing_media">Analyzing…</string>
+    <string name="browser_bookmark_add">Add bookmark</string>
+    <string name="browser_bookmark_remove">Remove bookmark</string>
+    <string name="browser_bookmark_added">Saved to bookmarks</string>
+    <string name="browser_bookmark_removed">Removed from bookmarks</string>
+    <string name="browser_bookmarks">Bookmarks</string>
+    <string name="browser_history">History</string>
+    <string name="browser_direct_downloads">File Downloads</string>
+    <string name="browser_private_badge">Private</string>
+    <string name="browser_private_limited_badge">History-free</string>
+    <string name="browser_private_info_title">Private browsing limits</string>
+    <string name="browser_private_info_isolated">Visited pages and bookmarks are not saved locally. Session cookies use an isolated WebView profile and are cleared when all private tabs close.</string>
+    <string name="browser_private_info_limited">Visited pages are not saved to local history. Because this device\'s WebView does not support separate profiles, site cookies remain shared with the system WebView store unless you clear site data manually.</string>
+
+    <string name="browser_home_title">Browse &amp; Collect</string>
+    <string name="browser_home_subtitle">Open any website, then tap Analyze Media to check downloadable formats.</string>
+    <string name="browser_home_bookmarks">Bookmarks</string>
+    <string name="browser_home_recent">Recently Visited</string>
+    <string name="browser_home_no_bookmarks">No bookmarks yet. Tap the star icon on any page to save it here.</string>
+    <string name="browser_home_new_tab">New Tab</string>
+    <string name="browser_home_new_private_tab">Private Tab</string>
+
+    <string name="browser_tabs_title">Open Tabs</string>
+    <string name="browser_tabs_close">Close tab</string>
+    <string name="browser_tabs_close_all">Close all</string>
+    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs_new_private">New private tab</string>
+    <string name="browser_tabs_empty_title">New Tab</string>
+
+    <string name="browser_ssl_error_title">Connection Not Secure</string>
+    <string name="browser_ssl_error_body">The security certificate for %1$s could not be verified. Loading was stopped to protect you.</string>
+    <string name="browser_page_error_title">Could not load page</string>
+    <string name="browser_renderer_crashed_title">Page stopped responding</string>
+    <string name="browser_renderer_crashed_body">The WebView renderer stopped. Reload to restore the page.</string>
+    <string name="browser_external_link_title">Open external link?</string>
+    <string name="browser_external_link_body">This page wants to open a %1$s link outside LOADERS:\n%2$s</string>
+    <string name="browser_external_link_open">Open</string>
+    <string name="browser_external_link_blocked">Blocked unsafe or external link (%1$s)</string>
+    <string name="browser_no_external_app">No app installed to handle this link.</string>
+    <string name="browser_media_enqueued">Download started: %1$s</string>
+    <string name="browser_analyze_need_url">Open a website first to analyze media.</string>
+    <string name="browser_direct_dl_title">Download file?</string>
+    <string name="browser_direct_dl_body">File: %1$s\nType: %2$s\nSize: %3$s</string>
+    <string name="browser_direct_dl_start">Download</string>
+    <string name="browser_direct_dl_choose_folder">Save as…</string>
+    <string name="browser_direct_dl_unsupported">Only http/https file downloads are supported.</string>
+    <string name="browser_direct_dl_empty">No direct web file downloads yet.</string>
+    <string name="browser_direct_dl_status_downloading">Downloading</string>
+    <string name="browser_direct_dl_status_paused">Paused</string>
+    <string name="browser_direct_dl_status_saving">Saving</string>
+    <string name="browser_direct_dl_status_completed">Saved</string>
+    <string name="browser_direct_dl_status_failed">Failed</string>
+    <string name="browser_direct_dl_status_cancelled">Cancelled</string>
+
+    <string name="browser_history_title">Browsing History</string>
+    <string name="browser_history_clear_all">Clear history</string>
+    <string name="browser_history_clear_confirm">Delete all browsing history entries? Bookmarks will not be affected.</string>
+    <string name="browser_history_empty">No browsing history recorded.</string>
+    <string name="browser_history_cleared">Browsing history cleared</string>
+    <string name="browser_bookmarks_title">Bookmarks</string>
+    <string name="browser_bookmarks_empty">No bookmarks saved yet.</string>
+    <string name="browser_bookmark_edit">Edit bookmark</string>
+    <string name="browser_bookmark_title_label">Title</string>
+    <string name="browser_bookmark_url_label">URL</string>
+    <string name="browser_bookmark_save">Save</string>
+    <string name="browser_bookmark_invalid_url">Enter a valid http or https URL.</string>
+
+    <!-- Browser Settings -->
+    <string name="settings_section_browser">Browser</string>
+    <string name="settings_browser_search_engine">Search engine</string>
+    <string name="settings_browser_home_page">Browser home page</string>
+    <string name="settings_browser_home_internal">LOADERS Browser Home</string>
+    <string name="settings_browser_home_custom">Custom URL</string>
+    <string name="settings_browser_home_custom_hint">https://example.com</string>
+    <string name="settings_browser_js">Enable JavaScript</string>
+    <string name="settings_browser_js_desc">Required by most modern websites; turning it off may break pages</string>
+    <string name="settings_browser_cookies">Accept cookies</string>
+    <string name="settings_browser_cookies_desc">Allow sites to store session cookies in WebView</string>
+    <string name="settings_browser_safe_browsing">Safe Browsing</string>
+    <string name="settings_browser_safe_browsing_desc">Warn against known unsafe pages when supported by WebView</string>
+    <string name="settings_browser_external_links">External app links</string>
+    <string name="settings_browser_external_ask">Ask before opening</string>
+    <string name="settings_browser_external_block">Block external schemes</string>
+    <string name="settings_browser_clear_history">Clear browsing history</string>
+    <string name="settings_browser_clear_site_data">Clear site data &amp; cookies</string>
+    <string name="settings_browser_clear_site_data_desc">Clears WebView cookies, cache, and storage (signs you out of websites)</string>
+    <string name="settings_browser_clear_site_data_confirm">Clear all WebView cookies, cache, and site storage? You will be signed out of websites.</string>
+    <string name="settings_browser_site_data_cleared">Site data and cookies cleared</string>
+
+    <!-- Accessibility & Adaptive Details -->
+    <string name="settings_concurrent_decrease">Decrease concurrent downloads</string>
+    <string name="settings_concurrent_increase">Increase concurrent downloads</string>
+    <string name="settings_concurrent_state">%1$d concurrent downloads</string>
+    <string name="downloads_detail_empty_title">Select a download</string>
+    <string name="downloads_detail_empty_body">Choose any download or saved media item from the list to view full metadata and actions.</string>
+    <string name="downloads_detail_source">Source</string>
+    <string name="downloads_detail_format">Format</string>
+    <string name="downloads_detail_save_location">Save location</string>
+    <string name="external_popup_sheet_label">Quick download dialog</string>
+    <string name="progress_indeterminate_label">In progress</string>
+</resources>

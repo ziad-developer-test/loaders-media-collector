@@ -1,5 +1,8 @@
 # LOADERS
 
+[![Download LOADERS](https://img.shields.io/github/v/release/ziad-developer-test/loaders-media-collector?label=Download%20APK&style=for-the-badge)](https://github.com/ziad-developer-test/loaders-media-collector/releases/latest)  
+[![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F57-brightgreen)](https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515)  
+
 LOADERS is an Android app for saving video and audio from links. Paste a link, see the formats the source actually returns, pick one, and keep the file. All of it runs on the phone.
 
 <p><img src="docs/screenshot-home-browser.png" width="300" alt="الشاشة الرئيسية مع البحث والمتصفح داخل التطبيق / Home screen with search and in-app browser"></p>
@@ -70,6 +73,16 @@ docs/          architecture, build steps, platform matrix, privacy, verification
 ## Privacy
 
 The app works on the device. Links, filenames, download history and browser history stay in the app's own storage. The only network requests are to the source you paste or open, to the release endpoints used for engine updates, and to the search engine you pick in the browser. [docs/PRIVACY.md](docs/PRIVACY.md) has the detail, including every permission the app asks for and why.
+
+## Download
+
+Current version: 1.0.0. The button above serves the latest release.
+
+APK SHA-256: `dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515`
+
+Scanned on VirusTotal: 0 detections out of 57 engines. [View the report](https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515).
+
+Signing certificate SHA-256 fingerprint (CN=Ziad Yahya): `75:11:6E:8E:98:F2:23:71:D0:36:BC:2B:84:F5:B0:11:79:3C:74:EF:27:2B:34:51:C1:EE:A4:54:1C:9B:BF:BB`
 
 ## Licence
 

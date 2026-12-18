@@ -2,7 +2,7 @@
 
 The engine is yt-dlp, so the list of sites that work is the list yt-dlp supports, and it changes as yt-dlp changes. Nothing in the app hardcodes a domain allowlist: any valid `http` or `https` URL is passed to yt-dlp, which decides whether it can extract it.
 
-On top of that generic path, URL handling, format selection and error mapping are tuned and unit tested for the twelve platforms below. Where a platform needs something the generic path gets wrong, it has its own provider.
+On top of that generic path, URL handling, format selection and error mapping are tuned and unit tested for the twelve platforms below. Where a platform needs something the generic path gets wrong, it has its own provider. A page opened in the in-app browser goes through the same path when it is handed to the extractor, so the limits below apply there too.
 
 ## How to read the status column
 

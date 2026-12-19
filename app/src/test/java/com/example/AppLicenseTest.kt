@@ -11,15 +11,15 @@ class AppLicenseTest {
   @Test
   fun `app license and repository constants match official github endpoints`() {
     assertEquals(
-      "https://github.com/ziad-developer-test/loaders-media-collector/",
+      "https://github.com/ziaddotdev/loaders-media-collector/",
       AppLicenseInfo.REPO_URL,
     )
     assertEquals(
-      "https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/refs/heads/main/LICENSE",
+      "https://raw.githubusercontent.com/ziaddotdev/loaders-media-collector/refs/heads/main/LICENSE",
       AppLicenseInfo.LICENSE_EN_RAW_URL,
     )
     assertEquals(
-      "https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/refs/heads/main/LICENSE-ar.md",
+      "https://raw.githubusercontent.com/ziaddotdev/loaders-media-collector/refs/heads/main/LICENSE-ar.md",
       AppLicenseInfo.LICENSE_AR_RAW_URL,
     )
     assertEquals(AppLicenseInfo.LICENSE_EN_RAW_URL, AppLicenseVariant.ENGLISH.url)

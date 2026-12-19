@@ -6,7 +6,7 @@
 
 **In English:** This is an unofficial Arabic translation, provided for understanding only. The English text in [LICENSE](LICENSE) is the authoritative legal text and governs in case of any difference between the two. This translation creates no additional rights or obligations.
 
-النص الإنجليزي المعتمد: <https://github.com/ziad-developer-test/loaders-media-collector/blob/main/LICENSE>
+النص الإنجليزي المعتمد: <https://github.com/ziaddotdev/loaders-media-collector/blob/main/LICENSE>
 
 ---
 

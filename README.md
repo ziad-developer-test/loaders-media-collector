@@ -1,6 +1,6 @@
 # LOADERS
 
-[![Download LOADERS](https://img.shields.io/github/v/release/ziad-developer-test/loaders-media-collector?label=Download%20APK&style=for-the-badge)](https://github.com/ziad-developer-test/loaders-media-collector/releases/latest)  
+[![Download LOADERS](https://img.shields.io/github/v/release/ziaddotdev/loaders-media-collector?label=Download%20APK&style=for-the-badge)](https://github.com/ziaddotdev/loaders-media-collector/releases/latest)  
 [![VirusTotal](https://img.shields.io/badge/VirusTotal-0%2F57-brightgreen)](https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515)  
 
 LOADERS is an Android app for saving video and audio from links. Paste a link, see the formats the source actually returns, pick one, and keep the file. All of it runs on the phone.

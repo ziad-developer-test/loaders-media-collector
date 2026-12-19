@@ -18,11 +18,11 @@ enum class AppLicenseVariant(val url: String) {
 }
 
 object AppLicenseInfo {
-  const val REPO_URL = "https://github.com/ziad-developer-test/loaders-media-collector/"
+  const val REPO_URL = "https://github.com/ziaddotdev/loaders-media-collector/"
   const val LICENSE_EN_RAW_URL =
-    "https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/refs/heads/main/LICENSE"
+    "https://raw.githubusercontent.com/ziaddotdev/loaders-media-collector/refs/heads/main/LICENSE"
   const val LICENSE_AR_RAW_URL =
-    "https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/refs/heads/main/LICENSE-ar.md"
+    "https://raw.githubusercontent.com/ziaddotdev/loaders-media-collector/refs/heads/main/LICENSE-ar.md"
 
   private const val MAX_LICENSE_BYTES = 256 * 1024L
   private val ALLOWED_LICENSE_HOSTS = setOf("raw.githubusercontent.com", "github.com")
